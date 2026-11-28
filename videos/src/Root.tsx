@@ -1,7 +1,7 @@
 import { Composition } from "remotion";
 import { AllureAd, AD_DURATION } from "./AllureAd";
 import { NfcAd, NFC_DURATION } from "./NfcAd";
-import { DepoimentoAd, DEPOIMENTO_DURATION } from "./DepoimentoAd";
+import { CFGS, DepoimentoAd, durationOf } from "./DepoimentoAd";
 import { LimpamosAd, LIMPAMOS_DURATION } from "./LimpamosAd";
 import { EsclareceAd, ESCLARECE_DURATION } from "./EsclareceAd";
 import { LegendaAd, LEGENDA_DURATION, Legenda2Ad, LEGENDA2_DURATION } from "./LegendaAd";
@@ -12,7 +12,35 @@ export const RemotionRoot: React.FC = () => {
     <Composition
       id="DepoimentoAd"
       component={DepoimentoAd}
-      durationInFrames={DEPOIMENTO_DURATION}
+      defaultProps={{ id: "joao" as const }}
+      durationInFrames={durationOf(CFGS.joao)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Verde1Ad"
+      component={DepoimentoAd}
+      defaultProps={{ id: "verde1" as const }}
+      durationInFrames={durationOf(CFGS.verde1)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Verde2Ad"
+      component={DepoimentoAd}
+      defaultProps={{ id: "verde2" as const }}
+      durationInFrames={durationOf(CFGS.verde2)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Verde3Ad"
+      component={DepoimentoAd}
+      defaultProps={{ id: "verde3" as const }}
+      durationInFrames={durationOf(CFGS.verde3)}
       fps={30}
       width={1080}
       height={1920}
