@@ -17,6 +17,7 @@ import CAPTIONS_V1 from "./verde1-captions.json";
 import CAPTIONS_V2 from "./verde2-captions.json";
 import CAPTIONS_V3 from "./verde3-captions.json";
 import CAPTIONS_DEZ from "./dezembro-captions.json";
+import FACE_DEZ from "./dezembro-face.json";
 
 // Vídeos falados com legenda palavra a palavra, logo como marca d'água e
 // trilha bem baixinha, cortando os bastidores do começo e do fim.
@@ -42,6 +43,27 @@ type Cfg = {
   punches?: number[];
   // banner fixo embaixo o vídeo todo; pulsa nos momentos de `hits` (s)
   banner?: { src: string; top: number; width: number; aspect: number; hits: number[] };
+  // ícones pontuais ao lado da cabeça (na posição média do rosto)
+  pops?: Pop[];
+  face?: number[][];
+  // seta em "clique no botão abaixo"
+  arrow?: { from: number; to: number; top: number };
+};
+
+type Pop = { from: number; to: number; side: -1 | 1; bg: string; icon?: string; label?: string };
+
+const C = { red: "#ef233c", green: "#22c55e", blue: "#2b35a8", teal: "#32bcad", gold: "#f5b700", ink: "#0b1020" };
+
+const I = {
+  alert: "M12 7v6M12 16.8v.1",
+  bank: "M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18",
+  card: "M3 6h18v12H3zM3 10h18M7 15h4",
+  pix: "M12 3l9 9-9 9-9-9z",
+  x: "M6 6l12 12M18 6L6 18",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  shield: "M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6zM8.5 12l2.5 2.5 4.8-5",
+  bolt: "M13 2L4 14h7l-1 8 9-12h-7z",
+  down: "M12 4v15M5 12l7 7 7-7",
 };
 
 const VERDE_LOGO: React.CSSProperties = {
@@ -94,11 +116,24 @@ export const CFGS = {
     trim: { start: 1.0, end: 70.1 },
     logo: {
       src: "legenda/logo-esclarece.png",
-      style: { top: 70, right: 50, width: 130, opacity: 0.85, filter: "drop-shadow(0 4px 10px rgba(0,0,0,.45))" },
+      style: { top: 60, right: 40, width: 210, opacity: 0.9, filter: "drop-shadow(0 4px 10px rgba(0,0,0,.45))" },
     },
     music: { src: "dezembro/musica.wav", volume: 0.13 },
     captionTop: 1180,
-    punches: [2.38, 40.8, 62.22],
+    punches: [2.38, 10.28, 14.74, 25.84, 38.1, 40.8, 48.72, 55.76, 62.22],
+    face: FACE_DEZ,
+    pops: [
+      { from: 2.38, to: 4.2, side: -1, bg: C.red, icon: I.alert },
+      { from: 8.56, to: 10.2, side: 1, bg: C.ink, icon: I.bank },
+      { from: 10.28, to: 12.0, side: -1, bg: C.blue, icon: I.card },
+      { from: 14.74, to: 16.2, side: 1, bg: C.teal, icon: I.pix },
+      { from: 25.34, to: 27.0, side: -1, bg: C.red, icon: I.x },
+      { from: 38.1, to: 39.8, side: 1, bg: C.green, icon: I.check },
+      { from: 48.72, to: 50.6, side: -1, bg: C.blue, label: "30" },
+      { from: 54.4, to: 55.7, side: 1, bg: C.green, icon: I.shield },
+      { from: 55.76, to: 56.9, side: -1, bg: C.gold, icon: I.bolt },
+    ],
+    arrow: { from: 57.02, to: 59.6, top: 1290 },
     banner: { src: "dezembro/banner-dezembro.png", top: 1440, width: 1040, aspect: 600 / 1594, hits: [40.8, 62.22, 65.36] },
   },
 } satisfies Record<string, Cfg>;
@@ -139,6 +174,79 @@ const Banner: React.FC<{ b: NonNullable<Cfg["banner"]> }> = ({ b }) => {
           mixBlendMode: "screen",
         }}
       />
+    </div>
+  );
+};
+
+const Icon: React.FC<{ d: string; size: number; color?: string; width?: number }> = ({ d, size, color = "#fff", width = 2.4 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+const median = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+
+// Ícone que entra girando ao lado da cabeça, no momento da fala
+const PopIcon: React.FC<{ p: Pop; face: { x: number; y: number } }> = ({ p, face }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / FPS;
+  if (t < p.from || t >= p.to) return null;
+  const k = spring({ frame: frame - Math.round(p.from * FPS), fps, config: { damping: 10, stiffness: 190 } });
+  const out = interpolate(t, [p.to - 0.2, p.to], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const size = 170;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: Math.min(1080 - size - 20, Math.max(20, face.x + p.side * 350 - size / 2)),
+        top: face.y - 40 - size / 2 + Math.sin(frame / 9) * 6,
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        background: p.bg,
+        border: "6px solid #fff",
+        boxShadow: "0 16px 40px rgba(0,0,0,.45)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: out,
+        transform: `scale(${k * (0.8 + 0.2 * out)}) rotate(${(1 - k) * p.side * 80}deg)`,
+      }}
+    >
+      {p.icon ? (
+        <Icon d={p.icon} size={92} width={p.icon === I.alert ? 3.6 : 2.4} />
+      ) : (
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 70, color: "#fff", letterSpacing: "-0.04em" }}>
+          {p.label}
+          <div style={{ fontSize: 22, marginTop: -8, textAlign: "center", letterSpacing: "0.1em" }}>DIAS</div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Seta amarela pulando
+const Seta: React.FC<{ a: NonNullable<Cfg["arrow"]> }> = ({ a }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / FPS;
+  if (t < a.from || t >= a.to) return null;
+  const k = spring({ frame: frame - Math.round(a.from * FPS), fps, config: { damping: 12 } });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: a.top + Math.abs(Math.sin(frame / 5)) * 18,
+        display: "flex",
+        justifyContent: "center",
+        opacity: k,
+        filter: "drop-shadow(0 8px 16px rgba(0,0,0,.6))",
+      }}
+    >
+      <Icon d={I.down} size={130} color="#ffd60a" width={3.2} />
     </div>
   );
 };
@@ -200,14 +308,31 @@ const Legenda: React.FC<{ captions: Caption[]; top?: number }> = ({ captions, to
 
 const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
   const zoom = useZoom(cfg.punches);
+  const face = cfg.face
+    ? { x: median(cfg.face.map((r) => r[1])), y: median(cfg.face.map((r) => r[2])) }
+    : { x: 540, y: 600 };
   return (
   <AbsoluteFill style={{ background: "#000" }}>
     <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 30%" }}>
       <OffthreadVideo src={staticFile(cfg.video)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </AbsoluteFill>
     <Img src={staticFile(cfg.logo.src)} style={{ position: "absolute", ...cfg.logo.style }} />
+    {cfg.pops?.map((p) => (
+      <PopIcon key={p.from} p={p} face={face} />
+    ))}
     {cfg.banner && <Banner b={cfg.banner} />}
+    {cfg.arrow && <Seta a={cfg.arrow} />}
     <Legenda captions={cfg.captions} top={cfg.captionTop} />
+    {cfg.pops?.map((p) => (
+      <Sequence key={`s${p.from}`} from={Math.round(p.from * FPS)}>
+        <Audio src={staticFile("esclarece/pop.wav")} volume={0.35} />
+      </Sequence>
+    ))}
+    {cfg.arrow && (
+      <Sequence from={Math.round((cfg.arrow.from - 0.15) * FPS)}>
+        <Audio src={staticFile("esclarece/whoosh.wav")} volume={0.3} />
+      </Sequence>
+    )}
     {/* trilha bem baixinha, por baixo da fala, sumindo no último segundo */}
     <Audio
       src={staticFile(cfg.music.src)}
