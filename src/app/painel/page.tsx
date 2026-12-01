@@ -201,6 +201,12 @@ async function ListaDeAtendentes({ ehGestor, nome }: { ehGestor: boolean; nome: 
         </Link>{" "}
         <span className="text-tinta/60">· Pix e cartão pelo Asaas</span>
       </p>
+      <p className="mb-4 text-sm">
+        <Link href="/painel/quadros" className="font-semibold text-vinho underline">
+          Quadros
+        </Link>{" "}
+        <span className="text-tinta/60">· listas e cartões no estilo do Trello</span>
+      </p>
 
       <h1 className="font-marca text-3xl font-bold text-vinho">Atendentes</h1>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
