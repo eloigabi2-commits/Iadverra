@@ -16,6 +16,7 @@ import CAPTIONS_JOAO from "./video5-captions.json";
 import CAPTIONS_V1 from "./verde1-captions.json";
 import CAPTIONS_V2 from "./verde2-captions.json";
 import CAPTIONS_V3 from "./verde3-captions.json";
+import CAPTIONS_V4 from "./verde4-captions.json";
 import CAPTIONS_DEZ from "./dezembro-captions.json";
 import FACE_DEZ from "./dezembro-face.json";
 
@@ -36,7 +37,7 @@ type Cfg = {
   // corte (s do vídeo original)
   trim: { start: number; end: number };
   logo: { src: string; style: React.CSSProperties };
-  music: { src: string; volume: number };
+  music?: { src: string; volume: number };
   // altura da legenda (padrão 1440); sobe quando há banner embaixo
   captionTop?: number;
   // zooms rápidos em poucas palavras de impacto (s)
@@ -108,6 +109,14 @@ export const CFGS = {
     trim: { start: 0.15, end: 32.6 },
     logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
     music: { src: "verde/musica.wav", volume: 0.12 },
+  },
+  // iGreen, vídeo explicativo (só legenda e logo; "iGreen" depois de
+  // "licenciado da" corrigido à mão: a transcrição inteira tinha pulado)
+  verde4: {
+    video: "verde/v4.mp4",
+    captions: CAPTIONS_V4,
+    trim: { start: 0, end: 99.9 },
+    logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
   },
   // promoção de dezembro (Esclarece Soluções), com o banner de fim de ano
   dezembro: {
@@ -334,13 +343,15 @@ const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
       </Sequence>
     )}
     {/* trilha bem baixinha, por baixo da fala, sumindo no último segundo */}
+    {cfg.music && (
     <Audio
       src={staticFile(cfg.music.src)}
       volume={(f) =>
-        cfg.music.volume *
+        cfg.music!.volume *
         interpolate(f / FPS, [cfg.trim.end - 1, cfg.trim.end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
       }
     />
+    )}
   </AbsoluteFill>
   );
 };
