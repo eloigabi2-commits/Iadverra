@@ -172,34 +172,39 @@ export const CFGS = {
 const B = (at: number, dur: number, id: number | string, skip = 0, pos = "50% 50%") => ({
   at,
   dur,
-  src: `broll/${id}.mp4`,
+  // imagens vão com a extensão; vídeos só com o nome
+  src: String(id).includes(".") ? `broll/${id}` : `broll/${id}.mp4`,
   skip,
   pos,
 });
 
 export const CFGS_DARK = {
-  // clipes do Pixabay (uso comercial livre) só onde a cena bate com a fala;
-  // no resto, ele falando
+  // começa com ele falando; depois pessoas reais (Pixabay) no assunto da fala.
+  // pos: enquadramento da pessoa no corte vertical
   verde5dark: {
     ...CFGS.verde5,
     broll: [
-      B(9.0, 2.6, "px337397"), // "nossa equipe já está finalizando" → atendente
-      B(13.4, 3.0, "px38084"), // "foto da sua conta de energia" → mãos com o celular
-      B(22.5, 3.0, "px13477", 3, "35% 50%"), // "conta inteira… consumo" → conta de papel
-      B(41.05, 2.8, "px212509"), // "documento seu" → documentos na mesa
-      B(50.0, 3.0, "px9490"), // "pelo WhatsApp" → digitando no celular
+      B(5.0, 2.6, "px347755", 0, "47% 50%"), // "cadastro pré-aprovado" → mulher sorrindo no celular
+      B(12.4, 3.2, "px43459", 0, "25% 50%"), // "foto da sua conta de energia" → mulher com a conta no sofá
+      B(15.8, 2.8, "px79336"), // "mandar aqui pelo WhatsApp" → celular nas mãos
+      B(21.0, 3.2, "px272633", 0, "63% 50%"), // "foto da conta inteira" → homem com a conta na mão
+      B(24.4, 2.8, "px124947", 0, "5% 50%"), // "avaliar o consumo" → controle do ar-condicionado
+      B(27.4, 3.0, "px272642", 0, "38% 50%"), // "tarifas e impostos" → mulher com a mão na cabeça diante das contas
+      B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
+      B(48.4, 3.4, "px130650", 0, "45% 50%"), // "nossa equipe vai chamar pelo WhatsApp" → mulher no celular
     ],
   },
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(3.0, 2.6, "px2026"), // "conta de energia" → torre de transmissão
-      B(25.1, 2.8, "px188396"), // "800 mil famílias" → bairro com casas acesas
-      B(32.9, 3.0, "px13477", 3, "35% 50%"), // "fatura… 4 cobranças" → conta de papel
+      B(11.2, 3.4, "px272642", 0, "38% 50%"), // "a cada dia pagamos mais caro" → mulher com a mão na cabeça
+      B(14.6, 3.4, "px272633", 0, "63% 50%"), // "conta de energia… vai piorar" → homem com a conta na mão
+      B(24.2, 3.4, "px363823", 0, "42% 50%"), // "800 mil famílias" → família em casa
+      B(28.8, 2.8, "px124947", 0, "5% 50%"), // "conta de energia elétrica" → ar-condicionado ligado
+      B(32.9, 3.0, "px13477", 3, "35% 50%"), // "fatura… 4 cobranças" → fatura de papel
       B(39.7, 3.0, "px162047"), // "lei 14.300" → martelo de juiz
-      B(50.75, 2.8, "px93550"), // "economizando" → cofrinho com moedas
       B(54.5, 3.0, "px159678"), // "concessionária, distribuidora" → técnicos na subestação
-      B(70.0, 3.0, "px10853"), // "avaliação do seu consumo" → contador do medidor
+      B(70.0, 3.0, "px347755", 0, "47% 50%"), // "fazemos uma avaliação" → mulher no celular
       B(85.5, 2.8, "px286687"), // "nossa equipe" → atendente
     ],
   },
@@ -327,6 +332,13 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
     easing: Easing.inOut(Easing.ease),
   });
   const z = interpolate(t, [b.at, b.at + b.dur], [1.02, 1.08]);
+  if (b.src.endsWith(".png")) {
+    return (
+      <AbsoluteFill style={{ opacity: o }}>
+        <Img src={staticFile(b.src)} style={{ width: "100%", height: "100%", transform: `scale(${z})` }} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ opacity: o, background: "#000" }}>
       <Sequence from={Math.round(b.at * FPS)} layout="none">
