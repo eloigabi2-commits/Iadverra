@@ -187,11 +187,11 @@ export const CFGS_DARK = {
       B(3.9, 3.0, "px347755", 0, "47% 50%"), // "recebendo esse vídeo… pré-aprovado" → mulher sorrindo no celular
       B(9.3, 2.5, "px286687"), // "nossa equipe já está finalizando" → atendente
       B(12.8, 2.8, "px43459", 0, "25% 50%"), // "preciso de uma foto da sua conta" → mulher com o papel no sofá
-      B(16.5, 2.6, "px130650", 0, "45% 50%"), // "pode mandar pelo WhatsApp" → mulher mandando mensagem
-      B(20.0, 3.6, "px79336"), // "capricha… tira a foto da conta inteira" → celular nas mãos
-      B(24.8, 3.4, "px13477", 3, "35% 50%"), // "avaliar consumo, tarifas e impostos" → fatura de papel
+      B(16.5, 2.6, "px79336"), // "pode mandar pelo WhatsApp" → celular nas mãos
+      B(20.0, 3.6, "px13477", 3, "35% 50%"), // "tira a foto da conta inteira" → fatura inteira
+      B(24.8, 3.0, "px124947", 0, "13% 50%"), // "avaliar o consumo" → ar-condicionado
       B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
-      B(49.6, 2.8, "px286687"), // "nossa equipe vai te chamar" → atendente
+      B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
     ],
   },
   verde6dark: {
@@ -207,7 +207,7 @@ export const CFGS_DARK = {
       B(64.4, 3.0, "px286687"), // "nosso trabalho na iGreen" → atendente
       B(72.6, 2.6, "px124947", 0, "13% 50%"), // "de acordo com o seu consumo" → ar-condicionado
       B(75.4, 3.6, "px347755", 0, "47% 50%"), // "se for aprovado, cadastramos" → mulher sorrindo no celular
-      B(82.5, 3.6, "px130650", 0, "45% 50%"), // "continue falando com a equipe" → mulher mandando mensagem
+      B(82.5, 3.6, "px130650", 0, "87% 50%"), // "continue falando com a equipe" → mulher mandando mensagem
     ],
   },
 } satisfies Record<string, Cfg>;
