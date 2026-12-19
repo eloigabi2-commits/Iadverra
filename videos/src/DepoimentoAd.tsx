@@ -184,28 +184,30 @@ export const CFGS_DARK = {
   verde5dark: {
     ...CFGS.verde5,
     broll: [
-      B(5.0, 2.6, "px347755", 0, "47% 50%"), // "cadastro pré-aprovado" → mulher sorrindo no celular
-      B(12.4, 3.2, "px43459", 0, "25% 50%"), // "foto da sua conta de energia" → mulher com a conta no sofá
-      B(15.8, 2.8, "px79336"), // "mandar aqui pelo WhatsApp" → celular nas mãos
-      B(21.0, 3.2, "px272633", 0, "63% 50%"), // "foto da conta inteira" → homem com a conta na mão
-      B(24.4, 2.8, "px124947", 0, "5% 50%"), // "avaliar o consumo" → controle do ar-condicionado
-      B(27.4, 3.0, "px272642", 0, "38% 50%"), // "tarifas e impostos" → mulher com a mão na cabeça diante das contas
+      B(3.9, 3.0, "px347755", 0, "47% 50%"), // "recebendo esse vídeo… pré-aprovado" → mulher sorrindo no celular
+      B(9.3, 2.5, "px286687"), // "nossa equipe já está finalizando" → atendente
+      B(12.8, 2.8, "px43459", 0, "25% 50%"), // "preciso de uma foto da sua conta" → mulher com o papel no sofá
+      B(16.5, 2.6, "px130650", 0, "45% 50%"), // "pode mandar pelo WhatsApp" → mulher mandando mensagem
+      B(20.0, 3.6, "px79336"), // "capricha… tira a foto da conta inteira" → celular nas mãos
+      B(24.8, 3.4, "px13477", 3, "35% 50%"), // "avaliar consumo, tarifas e impostos" → fatura de papel
       B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
-      B(48.4, 3.4, "px130650", 0, "45% 50%"), // "nossa equipe vai chamar pelo WhatsApp" → mulher no celular
+      B(49.6, 2.8, "px286687"), // "nossa equipe vai te chamar" → atendente
     ],
   },
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(11.2, 3.4, "px272642", 0, "38% 50%"), // "a cada dia pagamos mais caro" → mulher com a mão na cabeça
-      B(14.6, 3.4, "px272633", 0, "63% 50%"), // "conta de energia… vai piorar" → homem com a conta na mão
-      B(24.2, 3.4, "px363823", 0, "42% 50%"), // "800 mil famílias" → família em casa
-      B(28.8, 2.8, "px124947", 0, "5% 50%"), // "conta de energia elétrica" → ar-condicionado ligado
+      B(11.2, 3.6, "px272633", 0, "63% 50%"), // "pagamos mais caro na conta" → homem com a conta, mão na cabeça
+      B(15.2, 3.6, "px272642", 0, "38% 50%"), // "vai piorar" → mulher com as mãos no rosto
+      B(24.6, 3.6, "px363823", 0, "42% 50%"), // "800 mil famílias" → família em casa
       B(32.9, 3.0, "px13477", 3, "35% 50%"), // "fatura… 4 cobranças" → fatura de papel
       B(39.7, 3.0, "px162047"), // "lei 14.300" → martelo de juiz
-      B(54.5, 3.0, "px159678"), // "concessionária, distribuidora" → técnicos na subestação
-      B(70.0, 3.0, "px347755", 0, "47% 50%"), // "fazemos uma avaliação" → mulher no celular
-      B(85.5, 2.8, "px286687"), // "nossa equipe" → atendente
+      B(50.6, 2.6, "px93550"), // "economizando" → cofrinho
+      B(54.8, 3.0, "px159678"), // "sem trocar de concessionária" → técnicos na subestação
+      B(64.4, 3.0, "px286687"), // "nosso trabalho na iGreen" → atendente
+      B(72.6, 2.6, "px124947", 0, "13% 50%"), // "de acordo com o seu consumo" → ar-condicionado
+      B(75.4, 3.6, "px347755", 0, "47% 50%"), // "se for aprovado, cadastramos" → mulher sorrindo no celular
+      B(82.5, 3.6, "px130650", 0, "45% 50%"), // "continue falando com a equipe" → mulher mandando mensagem
     ],
   },
 } satisfies Record<string, Cfg>;
