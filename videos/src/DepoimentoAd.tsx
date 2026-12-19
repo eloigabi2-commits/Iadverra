@@ -189,7 +189,7 @@ export const CFGS_DARK = {
       B(12.8, 2.8, "px43459", 0, "25% 50%"), // "preciso de uma foto da sua conta" → mulher com o papel no sofá
       B(16.5, 2.6, "px79336"), // "pode mandar pelo WhatsApp" → celular nas mãos
       B(20.0, 3.6, "px13477", 3, "35% 50%"), // "tira a foto da conta inteira" → fatura inteira
-      B(24.8, 3.0, "px124947", 0, "13% 50%"), // "avaliar o consumo" → ar-condicionado
+      B(24.8, 3.8, "conta:tarifas"), // "avaliar consumo, tarifas e impostos" → conta animada destacando as cobranças
       B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
       B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
     ],
@@ -197,16 +197,17 @@ export const CFGS_DARK = {
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(11.2, 3.6, "px272633", 0, "63% 50%"), // "pagamos mais caro na conta" → homem com a conta, mão na cabeça
-      B(15.2, 3.6, "px272642", 0, "38% 50%"), // "vai piorar" → mulher com as mãos no rosto
+      B(11.2, 3.6, "px377143"), // "pagamos mais caro na conta" → casal preocupado com as contas
+      B(15.2, 3.0, "conta:alta"), // "vai piorar" → valor da conta subindo
+      B(28.8, 2.8, "px272633", 0, "63% 50%"), // "conta de energia elétrica" → homem com a conta na mão
       B(24.6, 3.6, "px363823", 0, "42% 50%"), // "800 mil famílias" → família em casa
-      B(32.9, 3.0, "px13477", 3, "35% 50%"), // "fatura… 4 cobranças" → fatura de papel
+      B(32.9, 3.6, "conta:tarifas"), // "fatura… 4 cobranças" → conta destacando as cobranças
       B(39.7, 3.0, "px162047"), // "lei 14.300" → martelo de juiz
       B(50.6, 2.6, "px93550"), // "economizando" → cofrinho
       B(54.8, 3.0, "px159678"), // "sem trocar de concessionária" → técnicos na subestação
       B(64.4, 3.0, "px286687"), // "nosso trabalho na iGreen" → atendente
       B(72.6, 2.6, "px124947", 0, "13% 50%"), // "de acordo com o seu consumo" → ar-condicionado
-      B(75.4, 3.6, "px347755", 0, "47% 50%"), // "se for aprovado, cadastramos" → mulher sorrindo no celular
+      B(75.4, 3.6, "conta:desconto"), // "aprovado, cadastramos seu desconto" → desconto entrando na conta
       B(82.5, 3.6, "px130650", 0, "87% 50%"), // "continue falando com a equipe" → mulher mandando mensagem
     ],
   },
@@ -326,6 +327,48 @@ const Seta: React.FC<{ a: NonNullable<Cfg["arrow"]> }> = ({ a }) => {
 };
 
 // Clipe de cobertura: entra e sai com esmaecimento suave, nas cores originais
+
+// Conta de luz ilustrativa (fictícia, sem marca de distribuidora)
+const ContaCard: React.FC<{ kind: string; at: number }> = ({ kind, at }) => {
+  const t = useCurrentFrame() / FPS - at;
+  const lines: [string, string][] = [
+    ["Consumo (kWh)", "R$ 268,40"],
+    ["Bandeira tarifária", "R$ 41,70"],
+    ["ICMS", "R$ 89,15"],
+    ["PIS / COFINS", "R$ 27,35"],
+    ["Iluminação pública", "R$ 31,30"],
+  ];
+  const total = 458.9;
+  const shown = kind === "alta" ? interpolate(t, [0.2, 1.8], [189.9, total], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : total;
+  const hi = (i: number) => kind === "tarifas" && i >= 1 && t > 0.5 + (i - 1) * 0.35;
+  const desc = kind === "desconto" ? interpolate(t, [0.6, 1.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const brl = (v: number) => "R$ " + v.toFixed(2).replace(".", ",");
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(160deg,#e9efe6,#cfd8cc)", alignItems: "center", paddingTop: 420 }}>
+      <div style={{ width: 860, background: "#fff", borderRadius: 18, boxShadow: "0 30px 80px rgba(0,0,0,.35)", padding: "48px 56px", fontFamily: "Arial, sans-serif", color: "#222", transform: `scale(1.15) rotate(${interpolate(t, [0, 3], [-2.5, -1])}deg)` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "4px solid #f2b705", paddingBottom: 18 }}>
+          <div style={{ fontSize: 44, fontWeight: 900 }}>⚡ CONTA DE ENERGIA</div>
+          <div style={{ fontSize: 26, color: "#666" }}>Ref. 11/2026</div>
+        </div>
+        <div style={{ fontSize: 26, color: "#777", margin: "18px 0 10px" }}>Cliente: ************ · Instalação: *******</div>
+        {lines.map(([k, v], i) => (
+          <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 36, padding: "14px 12px", borderRadius: 8, background: hi(i) ? "#ffe0dc" : "transparent", color: hi(i) ? "#c0261a" : "#222", fontWeight: hi(i) ? 800 : 400 }}>
+            <span>{k}</span><span>{v}</span>
+          </div>
+        ))}
+        {desc > 0 && (
+          <div style={{ opacity: desc, transform: `scale(${0.9 + desc * 0.1})`, display: "flex", justifyContent: "space-between", fontSize: 38, padding: "14px 12px", borderRadius: 8, background: "#dff5e3", color: "#1b8a3a", fontWeight: 900 }}>
+            <span>Desconto energia limpa</span><span>- R$ 68,80</span>
+          </div>
+        )}
+        <div style={{ marginTop: 22, background: kind === "desconto" ? "#1b8a3a" : "#c0261a", color: "#fff", borderRadius: 12, padding: "22px 26px", display: "flex", justifyContent: "space-between", fontSize: 46, fontWeight: 900 }}>
+          <span>TOTAL A PAGAR</span><span>{brl(kind === "desconto" ? total - 68.8 * desc : shown)}</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -334,6 +377,13 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
     easing: Easing.inOut(Easing.ease),
   });
   const z = interpolate(t, [b.at, b.at + b.dur], [1.02, 1.08]);
+  if (b.src.startsWith("broll/conta:")) {
+    return (
+      <AbsoluteFill style={{ opacity: o, transform: `scale(${z})` }}>
+        <ContaCard kind={b.src.slice(12, -4)} at={b.at} />
+      </AbsoluteFill>
+    );
+  }
   if (b.src.endsWith(".png")) {
     return (
       <AbsoluteFill style={{ opacity: o }}>
