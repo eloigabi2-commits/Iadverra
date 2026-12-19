@@ -48,6 +48,9 @@ type Cfg = {
   banner?: { src: string; top: number; width: number; aspect: number; hits: number[] };
   // ícones pontuais ao lado da cabeça (na posição média do rosto)
   pops?: Pop[];
+  // clipes de cobertura (b-roll) escurecidos por cima do vídeo, com a voz e a
+  // legenda seguindo; `at` em s do vídeo original
+  broll?: { at: number; dur: number; src: string }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
   arrow?: { from: number; to: number; top: number };
@@ -164,6 +167,37 @@ export const CFGS = {
   },
 } satisfies Record<string, Cfg>;
 
+const B = (at: number, dur: number, id: number) => ({ at, dur, src: `broll/${id}.mp4` });
+
+export const CFGS_DARK = {
+  verde5dark: {
+    ...CFGS.verde5,
+    broll: [
+      B(0.6, 2.8, 26716), // parabéns, ótima notícia
+      B(13.0, 3.3, 14669), // foto da sua conta de energia
+      B(22.5, 3.3, 47416), // avaliar o consumo
+      B(26.6, 3.2, 22856), // tarifas e impostos
+      B(34.0, 3.2, 47687), // sua segurança, validar
+      B(40.6, 3.0, 34096), // foto de um documento
+      B(48.0, 3.4, 23695), // nossa equipe vai chamar
+    ],
+  },
+  verde6dark: {
+    ...CFGS.verde6,
+    broll: [
+      B(2.0, 3.0, 30219), // desconto na conta de energia
+      B(11.0, 3.2, 47007), // pagamos mais caro
+      B(23.0, 3.6, 6213), // 800 mil famílias
+      B(31.6, 3.4, 48385), // fatura, 4 cobranças
+      B(38.0, 3.8, 47602), // lei 14.300
+      B(47.0, 3.6, 46994), // economizando
+      B(54.0, 3.8, 47669), // sem trocar de concessionária
+      B(70.0, 3.8, 46393), // avaliação do seu consumo
+      B(83.0, 3.4, 14669), // falando com a nossa equipe
+    ],
+  },
+} satisfies Record<string, Cfg>;
+
 export const durationOf = (cfg: Cfg) => Math.round((cfg.trim.end - cfg.trim.start) * FPS);
 
 // Banner fixo: flutua de leve, tem um reflexo de luz de tempos em tempos e
@@ -277,6 +311,33 @@ const Seta: React.FC<{ a: NonNullable<Cfg["arrow"]> }> = ({ a }) => {
   );
 };
 
+// Clipe de cobertura: entra e sai com fade, escurecido e com vinheta
+const BRoll: React.FC<{ b: { at: number; dur: number; src: string } }> = ({ b }) => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  if (t < b.at || t >= b.at + b.dur) return null;
+  const o = interpolate(t, [b.at, b.at + 0.2, b.at + b.dur - 0.2, b.at + b.dur], [0, 1, 1, 0]);
+  const z = interpolate(t, [b.at, b.at + b.dur], [1.05, 1.15]);
+  return (
+    <AbsoluteFill style={{ opacity: o, background: "#000" }}>
+      <Sequence from={Math.round(b.at * FPS)} layout="none">
+        <OffthreadVideo
+          src={staticFile(b.src)}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `scale(${z})`,
+            filter: "brightness(.62) contrast(1.15) saturate(.85)",
+          }}
+        />
+      </Sequence>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.75) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
 // Zoom rápido que volta devagar
 const useZoom = (punches: number[] = []) => {
   const t = useCurrentFrame() / FPS;
@@ -342,6 +403,9 @@ const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
     <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 30%" }}>
       <OffthreadVideo src={staticFile(cfg.video)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </AbsoluteFill>
+    {cfg.broll?.map((b) => (
+      <BRoll key={b.at} b={b} />
+    ))}
     <Img src={staticFile(cfg.logo.src)} style={{ position: "absolute", ...cfg.logo.style }} />
     {cfg.pops?.map((p) => (
       <PopIcon key={p.from} p={p} face={face} />
@@ -375,8 +439,8 @@ const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
 
 // Com `from` negativo, tudo dentro da Sequence enxerga o tempo do vídeo
 // original, então as legendas continuam sincronizadas depois do corte
-export const DepoimentoAd: React.FC<{ id: keyof typeof CFGS }> = ({ id }) => {
-  const cfg = CFGS[id];
+export const DepoimentoAd: React.FC<{ id: keyof typeof CFGS | keyof typeof CFGS_DARK }> = ({ id }) => {
+  const cfg: Cfg = id in CFGS_DARK ? CFGS_DARK[id as keyof typeof CFGS_DARK] : CFGS[id as keyof typeof CFGS];
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Sequence from={-Math.round(cfg.trim.start * FPS)}>
