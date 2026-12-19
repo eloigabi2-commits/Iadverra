@@ -51,7 +51,8 @@ type Cfg = {
   pops?: Pop[];
   // clipes de cobertura (b-roll) por cima do vídeo, com a voz e a
   // legenda seguindo; `at` em s do vídeo original
-  broll?: { at: number; dur: number; src: string }[];
+  // skip: s a pular no começo do clipe; pos: enquadramento no corte vertical
+  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
   arrow?: { from: number; to: number; top: number };
@@ -168,7 +169,13 @@ export const CFGS = {
   },
 } satisfies Record<string, Cfg>;
 
-const B = (at: number, dur: number, id: number | string) => ({ at, dur, src: `broll/${id}.mp4` });
+const B = (at: number, dur: number, id: number | string, skip = 0, pos = "50% 50%") => ({
+  at,
+  dur,
+  src: `broll/${id}.mp4`,
+  skip,
+  pos,
+});
 
 export const CFGS_DARK = {
   // clipes do Pixabay (uso comercial livre) só onde a cena bate com a fala;
@@ -178,7 +185,7 @@ export const CFGS_DARK = {
     broll: [
       B(9.0, 2.6, "px337397"), // "nossa equipe já está finalizando" → atendente
       B(13.4, 3.0, "px38084"), // "foto da sua conta de energia" → mãos com o celular
-      B(22.5, 3.0, "px13477"), // "conta inteira… consumo" → conta de papel
+      B(22.5, 3.0, "px13477", 3, "35% 50%"), // "conta inteira… consumo" → conta de papel
       B(41.05, 2.8, "px212509"), // "documento seu" → documentos na mesa
       B(50.0, 3.0, "px9490"), // "pelo WhatsApp" → digitando no celular
     ],
@@ -188,7 +195,7 @@ export const CFGS_DARK = {
     broll: [
       B(3.0, 2.6, "px2026"), // "conta de energia" → torre de transmissão
       B(25.1, 2.8, "px188396"), // "800 mil famílias" → bairro com casas acesas
-      B(32.9, 3.0, "px13477"), // "fatura… 4 cobranças" → conta de papel
+      B(32.9, 3.0, "px13477", 3, "35% 50%"), // "fatura… 4 cobranças" → conta de papel
       B(39.7, 3.0, "px162047"), // "lei 14.300" → martelo de juiz
       B(50.75, 2.8, "px93550"), // "economizando" → cofrinho com moedas
       B(54.5, 3.0, "px159678"), // "concessionária, distribuidora" → técnicos na subestação
@@ -312,7 +319,7 @@ const Seta: React.FC<{ a: NonNullable<Cfg["arrow"]> }> = ({ a }) => {
 };
 
 // Clipe de cobertura: entra e sai com esmaecimento suave, nas cores originais
-const BRoll: React.FC<{ b: { at: number; dur: number; src: string } }> = ({ b }) => {
+const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   if (t < b.at || t >= b.at + b.dur) return null;
@@ -325,11 +332,13 @@ const BRoll: React.FC<{ b: { at: number; dur: number; src: string } }> = ({ b })
       <Sequence from={Math.round(b.at * FPS)} layout="none">
         <OffthreadVideo
           src={staticFile(b.src)}
+          trimBefore={Math.round((b.skip ?? 0) * FPS)}
           muted
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            objectPosition: b.pos,
             transform: `scale(${z})`,
           }}
         />
