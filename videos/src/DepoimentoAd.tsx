@@ -171,23 +171,39 @@ export const CFGS = {
 const B = (at: number, dur: number, id: number) => ({ at, dur, src: `broll/${id}.mp4` });
 
 export const CFGS_DARK = {
-  // só nos pontos-chave da fala, entrando no início da palavra
+  // clipes nos pontos da fala, entrando no início da palavra
   verde5dark: {
     ...CFGS.verde5,
     broll: [
-      B(13.4, 3.0, 13168), // "foto da sua conta de energia"
-      B(41.05, 2.8, 48903), // "documento seu"
-      B(50.75, 2.8, 14669), // "WhatsApp"
+      B(0.6, 2.6, 33784), // "parabéns, ótima notícia"
+      B(9.0, 2.6, 23695), // "nossa equipe já está finalizando"
+      B(13.4, 2.8, 13168), // "foto da sua conta de energia"
+      B(17.35, 2.4, 14669), // "WhatsApp"
+      B(22.5, 2.8, 47416), // "conta inteira, avaliar o consumo"
+      B(27.2, 2.6, 34125), // "tarifas e impostos"
+      B(34.0, 2.8, 47687), // "sua segurança"
+      B(41.05, 2.6, 34096), // "documento seu"
+      B(48.0, 2.4, 15858), // "nossa equipe"
+      B(50.75, 2.6, 16140), // "WhatsApp"
     ],
   },
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(3.0, 2.8, 30219), // "conta de energia"
-      B(25.1, 2.8, 33729), // "famílias"
-      B(32.9, 3.0, 48385), // "fatura"
-      B(39.7, 3.2, 11041), // "lei 14.300"
-      B(50.75, 2.8, 46994), // "economizando"
+      B(3.0, 2.6, 30219), // "conta de energia"
+      B(12.0, 2.6, 47007), // "pagamos mais caro"
+      B(16.5, 2.6, 47669), // "nos próximos anos vai piorar"
+      B(25.1, 2.6, 33729), // "famílias"
+      B(29.1, 2.6, 23493), // "conta de energia elétrica"
+      B(32.9, 2.8, 48385), // "fatura"
+      B(39.7, 2.8, 11041), // "lei 14.300"
+      B(43.0, 2.4, 46393), // "consumidor"
+      B(50.75, 2.6, 46994), // "economizando"
+      B(54.5, 2.8, 23695), // "concessionária, distribuidora"
+      B(61.5, 2.6, 34125), // "não precisa pagar nada"
+      B(70.0, 2.8, 47416), // "avaliação do seu consumo"
+      B(78.0, 2.4, 13168), // "sua conta e o seu desconto"
+      B(85.5, 2.6, 14669), // "nossa equipe"
     ],
   },
 } satisfies Record<string, Cfg>;
