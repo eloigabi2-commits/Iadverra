@@ -199,7 +199,7 @@ export const CFGS_DARK = {
     broll: [
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
       B(23.3, 4.2, "u-familia", 0, "58% 50%"), // "800 mil famílias" → família brasileira em casa
-      B(32.7, 3.6, "u-fatura", 0, "35% 50%"), // "na sua fatura" → pessoa com a fatura na mão
+      B(32.7, 3.8, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
       { ...B(39.6, 3.6, "px162047"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → martelo
       { ...B(48.0, 2.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
       B(54.8, 3.2, "px159678"), // "sem trocar de concessionária" → técnicos de capacete
