@@ -198,7 +198,7 @@ export const CFGS_DARK = {
     ...CFGS.verde6,
     broll: [
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
-      B(23.3, 4.2, "u-familia", 0, "58% 50%"), // "800 mil famílias" → família brasileira em casa
+      B(23.3, 4.2, "u-familia2", 0, "pan"), // "800 mil famílias" → família brasileira em casa
       B(32.7, 3.8, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
       { ...B(39.6, 3.6, "none"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → banner em cima do Ricardo
       { ...B(48.0, 2.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
@@ -407,7 +407,7 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: b.pos,
+            objectPosition: b.pos === "pan" ? `${interpolate(t, [b.at, b.at + b.dur], [10, 90])}% 50%` : b.pos,
             transform: `scale(${z})`,
           }}
         />
