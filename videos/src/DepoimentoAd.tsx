@@ -197,6 +197,7 @@ export const CFGS_DARK = {
   verde6dark: {
     ...CFGS.verde6,
     broll: [
+      B(10.9, 8.4, "materia-conta-luz.jpg"), // "a cada dia pagamos mais caro… vai piorar" → matéria da conta de luz
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
       B(23.3, 4.2, "u-familia2", 0, "pan"), // "800 mil famílias" → família brasileira em casa
       B(32.7, 3.8, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
@@ -386,6 +387,15 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
     return (
       <AbsoluteFill style={{ opacity: o, transform: `scale(${z})` }}>
         <ContaCard kind={b.src.slice(12, -4)} at={b.at} />
+      </AbsoluteFill>
+    );
+  }
+  if (b.src.endsWith(".jpg")) {
+    // matéria inteira legível sobre o fundo desfocado
+    return (
+      <AbsoluteFill style={{ opacity: o, background: "#0d1a2e" }}>
+        <Img src={staticFile(b.src)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(40px) brightness(.5)", transform: "scale(1.2)" }} />
+        <Img src={staticFile(b.src)} style={{ position: "absolute", left: 60, top: 225, width: 960, borderRadius: 18, boxShadow: "0 30px 80px rgba(0,0,0,.6)", transform: `scale(${interpolate(t, [b.at, b.at + b.dur], [1, 1.04])})` }} />
       </AbsoluteFill>
     );
   }
