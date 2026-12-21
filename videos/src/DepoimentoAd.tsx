@@ -197,7 +197,7 @@ export const CFGS_DARK = {
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(10.9, 8.4, "materia-conta-luz.jpg"), // "a cada dia pagamos mais caro… vai piorar" → matéria da conta de luz
+      B(7.5, 11.1, "materia-conta-luz.jpg"), // "É, muita gente… vai piorar ainda mais" → matéria da conta de luz
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
       B(23.3, 4.2, "u-familia2", 0, "pan"), // "800 mil famílias" → família brasileira em casa
       B(32.7, 3.8, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
