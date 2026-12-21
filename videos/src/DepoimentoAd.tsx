@@ -200,7 +200,7 @@ export const CFGS_DARK = {
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
       B(23.3, 4.2, "u-familia", 0, "58% 50%"), // "800 mil famílias" → família brasileira em casa
       B(32.7, 3.8, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
-      { ...B(39.6, 3.6, "px162047"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → martelo
+      { ...B(39.6, 3.6, "none"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → banner em cima do Ricardo
       { ...B(48.0, 2.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
       B(54.8, 3.2, "px159678"), // "sem trocar de concessionária" → técnicos de capacete
       B(74.3, 5.4, "u-cadastro"), // "se for aprovado… cadastramos sua conta" → pessoa cadastrando
@@ -373,6 +373,15 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
     easing: Easing.inOut(Easing.ease),
   });
   const z = interpolate(t, [b.at, b.at + b.dur], [1.02, 1.08]);
+  if (b.src === "broll/none.mp4") {
+    return (
+      <AbsoluteFill style={{ opacity: o, alignItems: "center", paddingTop: 1180 }}>
+        <div style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900, fontSize: 130, color: "#fff", background: "#1b8a3a", padding: "10px 44px", borderRadius: 20, boxShadow: "0 20px 60px rgba(0,0,0,.5)", transform: `scale(${interpolate(t - b.at, [0.15, 0.45], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) })})` }}>
+          {b.text}
+        </div>
+      </AbsoluteFill>
+    );
+  }
   if (b.src.startsWith("broll/conta:")) {
     return (
       <AbsoluteFill style={{ opacity: o, transform: `scale(${z})` }}>
