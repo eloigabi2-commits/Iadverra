@@ -52,7 +52,7 @@ type Cfg = {
   // clipes de cobertura (b-roll) por cima do vídeo, com a voz e a
   // legenda seguindo; `at` em s do vídeo original
   // skip: s a pular no começo do clipe; pos: enquadramento no corte vertical
-  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string }[];
+  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
   arrow?: { from: number; to: number; top: number };
@@ -197,18 +197,14 @@ export const CFGS_DARK = {
   verde6dark: {
     ...CFGS.verde6,
     broll: [
-      B(11.2, 3.6, "px377143"), // "pagamos mais caro na conta" → casal preocupado com as contas
-      B(15.2, 3.0, "conta:alta"), // "vai piorar" → valor da conta subindo
-      B(28.8, 2.8, "px272633", 0, "63% 50%"), // "conta de energia elétrica" → homem com a conta na mão
-      B(24.6, 3.6, "px363823", 0, "42% 50%"), // "800 mil famílias" → família em casa
-      B(32.9, 3.6, "conta:tarifas"), // "fatura… 4 cobranças" → conta destacando as cobranças
-      B(39.7, 3.0, "px162047"), // "lei 14.300" → martelo de juiz
-      B(50.6, 2.6, "px93550"), // "economizando" → cofrinho
-      B(54.8, 3.0, "px159678"), // "sem trocar de concessionária" → técnicos na subestação
-      B(64.4, 3.0, "px286687"), // "nosso trabalho na iGreen" → atendente
-      B(72.6, 2.6, "px124947", 0, "13% 50%"), // "de acordo com o seu consumo" → ar-condicionado
-      B(75.4, 3.6, "conta:desconto"), // "aprovado, cadastramos seu desconto" → desconto entrando na conta
-      B(82.5, 3.6, "px130650", 0, "87% 50%"), // "continue falando com a equipe" → mulher mandando mensagem
+      // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
+      B(23.3, 4.2, "u-familia", 0, "58% 50%"), // "800 mil famílias" → família brasileira em casa
+      B(32.7, 3.6, "u-fatura", 0, "35% 50%"), // "na sua fatura" → pessoa com a fatura na mão
+      { ...B(39.6, 3.6, "px162047"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → martelo
+      { ...B(48.0, 2.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
+      B(54.8, 3.2, "px159678"), // "sem trocar de concessionária" → técnicos de capacete
+      B(74.3, 5.4, "u-cadastro"), // "se for aprovado… cadastramos sua conta" → pessoa cadastrando
+      B(82.3, 4.2, "u-atendente"), // "continue fazendo a avaliação" → atendente no telefone
     ],
   },
 } satisfies Record<string, Cfg>;
@@ -407,6 +403,13 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
           }}
         />
       </Sequence>
+      {b.text && (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 380 }}>
+          <div style={{ fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900, fontSize: 130, color: "#fff", background: "#1b8a3a", padding: "10px 44px", borderRadius: 20, boxShadow: "0 20px 60px rgba(0,0,0,.5)", transform: `scale(${interpolate(t - b.at, [0.15, 0.45], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) })})` }}>
+            {b.text}
+          </div>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
