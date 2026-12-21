@@ -1,3 +1,4 @@
+import { CadastroTela } from "./CadastroTela";
 import { Composition } from "remotion";
 import { AllureAd, AD_DURATION } from "./AllureAd";
 import { NfcAd, NFC_DURATION } from "./NfcAd";
@@ -9,6 +10,7 @@ import { LegendaAd, LEGENDA_DURATION, Legenda2Ad, LEGENDA2_DURATION } from "./Le
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+    <Composition id="CadastroTela" component={CadastroTela} durationInFrames={165} fps={30} width={720} height={1440} />
     <Composition
       id="DepoimentoAd"
       component={DepoimentoAd}
