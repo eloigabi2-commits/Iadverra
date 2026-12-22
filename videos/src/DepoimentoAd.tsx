@@ -186,7 +186,7 @@ export const CFGS_DARK = {
     ...CFGS.verde5,
     captionColor: "#2fae57",
     broll: [
-      B(3.9, 3.0, "px347755", 0, "47% 50%"), // "recebendo esse vídeo… pré-aprovado" → mulher sorrindo no celular
+      B(2.9, 5.2, "u-preaprovado", 0, "50% 50%"), // "se você está recebendo… pré-aprovado" → mulher no celular no sofá
       B(9.3, 2.5, "px286687"), // "nossa equipe já está finalizando" → atendente
       B(12.8, 2.8, "px43459", 0, "25% 50%"), // "preciso de uma foto da sua conta" → mulher com o papel no sofá
       B(16.5, 2.6, "px79336"), // "pode mandar pelo WhatsApp" → celular nas mãos
