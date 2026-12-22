@@ -204,7 +204,7 @@ export const CFGS_DARK = {
       { ...B(39.6, 3.6, "none"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → banner em cima do Ricardo
       { ...B(48.0, 5.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
       B(54.8, 3.6, "px159678"), // "sem trocar de concessionária" → técnicos de capacete
-      B(58.4, 5.0, "u-acordo"), // "sem burocracia… não precisa pagar nada" → aperto de mão
+      B(58.4, 5.0, "u-acordo2"), // "sem burocracia… não precisa pagar nada" → aperto de mão
       B(74.3, 5.4, "u-aprovado", 0, "40% 50%"), // "se for aprovado… cadastramos sua conta" → homem comemorando no celular
       B(82.3, 4.2, "u-atendente"), // "continue fazendo a avaliação" → atendente no telefone
     ],
