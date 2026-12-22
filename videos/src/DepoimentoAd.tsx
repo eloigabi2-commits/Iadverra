@@ -188,8 +188,7 @@ export const CFGS_DARK = {
     broll: [
       B(2.9, 5.2, "u-preaprovado", 0, "50% 50%"), // "se você está recebendo… pré-aprovado" → mulher no celular no sofá
       B(8.9, 3.6, "u-equipe"), // "nossa equipe já está finalizando" → equipe de atendimento
-      B(12.8, 2.8, "px43459", 0, "25% 50%"), // "preciso de uma foto da sua conta" → mulher com o papel no sofá
-      B(16.5, 2.6, "px79336"), // "pode mandar pelo WhatsApp" → celular nas mãos
+      B(12.6, 5.8, "u-foto", 0, "50% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa tirando foto com o celular
       B(20.0, 3.6, "px13477", 3, "35% 50%"), // "tira a foto da conta inteira" → fatura inteira
       B(24.8, 3.8, "conta:tarifas"), // "avaliar consumo, tarifas e impostos" → conta animada destacando as cobranças
       B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
