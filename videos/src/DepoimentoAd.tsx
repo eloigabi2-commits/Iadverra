@@ -191,7 +191,7 @@ export const CFGS_DARK = {
       B(12.6, 5.8, "u-foto", 0, "50% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa tirando foto com o celular
       B(20.0, 3.6, "px13477", 3, "35% 50%"), // "tira a foto da conta inteira" → fatura inteira
       B(24.8, 3.8, "conta:tarifas"), // "avaliar consumo, tarifas e impostos" → conta animada destacando as cobranças
-      B(40.0, 4.0, "documentos-modelo.png"), // "foto de um documento seu" → RG e CPF (modelo)
+      B(40.0, 4.0, "u-documento", 0, "40% 50%"), // "foto de um documento seu" → pessoa fotografando o documento
       B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
     ],
   },
