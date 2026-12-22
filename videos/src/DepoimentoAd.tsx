@@ -52,7 +52,8 @@ type Cfg = {
   // clipes de cobertura (b-roll) por cima do vídeo, com a voz e a
   // legenda seguindo; `at` em s do vídeo original
   // skip: s a pular no começo do clipe; pos: enquadramento no corte vertical
-  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string }[];
+  captionColor?: string;
+  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string; hold?: boolean }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
   arrow?: { from: number; to: number; top: number };
@@ -183,6 +184,7 @@ export const CFGS_DARK = {
   // pos: enquadramento da pessoa no corte vertical
   verde5dark: {
     ...CFGS.verde5,
+    captionColor: "#2fae57",
     broll: [
       B(3.9, 3.0, "px347755", 0, "47% 50%"), // "recebendo esse vídeo… pré-aprovado" → mulher sorrindo no celular
       B(9.3, 2.5, "px286687"), // "nossa equipe já está finalizando" → atendente
@@ -196,6 +198,7 @@ export const CFGS_DARK = {
   },
   verde6dark: {
     ...CFGS.verde6,
+    captionColor: "#2fae57",
     broll: [
       B(7.5, 11.1, "materia-conta-luz.jpg"), // "É, muita gente… vai piorar ainda mais" → matéria da conta de luz
       // trecho inicial até "eu sou o Ricardo Eloi" sem cobertura
@@ -203,8 +206,8 @@ export const CFGS_DARK = {
       B(32.7, 6.9, "u-casal-fatura"), // "na sua fatura" → casal com a fatura na mão
       { ...B(39.6, 3.6, "none"), text: "LEI 14.300" }, // "foi criada a lei 14.300" → banner em cima do Ricardo
       { ...B(48.0, 5.4, "px162047", 1), text: "POR LEI" }, // "por lei você já poderia"
-      B(54.8, 3.6, "px159678"), // "sem trocar de concessionária" → técnicos de capacete
-      B(58.4, 5.0, "u-acordo2"), // "sem burocracia… não precisa pagar nada" → aperto de mão
+      { ...B(54.8, 4.75, "px159678"), hold: true }, // "sem trocar de concessionária" → técnicos de capacete
+      B(59.1, 4.3, "u-acordo2"), // "sem burocracia… não precisa pagar nada" → aperto de mão
       B(74.3, 5.4, "u-aprovado", 0, "40% 50%"), // "se for aprovado… cadastramos sua conta" → homem comemorando no celular
       B(82.3, 4.2, "u-atendente"), // "continue fazendo a avaliação" → atendente no telefone
     ],
@@ -371,7 +374,7 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   if (t < b.at || t >= b.at + b.dur) return null;
-  const o = interpolate(t, [b.at, b.at + 0.45, b.at + b.dur - 0.45, b.at + b.dur], [0, 1, 1, 0], {
+  const o = b.hold ? interpolate(t, [b.at, b.at + 0.45], [0, 1], { extrapolateRight: "clamp" }) : interpolate(t, [b.at, b.at + 0.45, b.at + b.dur - 0.45, b.at + b.dur], [0, 1, 1, 0], {
     easing: Easing.inOut(Easing.ease),
   });
   const z = interpolate(t, [b.at, b.at + b.dur], [1.02, 1.08]);
@@ -440,7 +443,7 @@ const useZoom = (punches: number[] = []) => {
   return 1 + Math.max(0, ...punches.map((p) => interpolate(t - p, [0, 0.1, 0.9], [0, 0.06, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
 };
 
-const Legenda: React.FC<{ captions: Caption[]; top?: number }> = ({ captions, top = 1440 }) => {
+const Legenda: React.FC<{ captions: Caption[]; top?: number; hl?: string }> = ({ captions, top = 1440, hl = "#ffd60a" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / FPS;
@@ -475,7 +478,7 @@ const Legenda: React.FC<{ captions: Caption[]; top?: number }> = ({ captions, to
               lineHeight: 1.15,
               textTransform: "uppercase",
               letterSpacing: "-0.02em",
-              color: active ? "#ffd60a" : "#ffffff",
+              color: active ? hl : "#ffffff",
               WebkitTextStroke: "12px rgba(0,0,0,.9)",
               paintOrder: "stroke fill",
               textShadow: "0 8px 24px rgba(0,0,0,.5)",
@@ -508,7 +511,7 @@ const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
     ))}
     {cfg.banner && <Banner b={cfg.banner} />}
     {cfg.arrow && <Seta a={cfg.arrow} />}
-    <Legenda captions={cfg.captions} top={cfg.captionTop} />
+    <Legenda captions={cfg.captions} top={cfg.captionTop} hl={cfg.captionColor} />
     {cfg.pops?.map((p) => (
       <Sequence key={`s${p.from}`} from={Math.round(p.from * FPS)}>
         <Audio src={staticFile("esclarece/pop.wav")} volume={0.35} />
