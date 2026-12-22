@@ -191,7 +191,7 @@ export const CFGS_DARK = {
       B(12.5, 5.9, "u-documento", 5, "40% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa com a conta e o celular
       B(21.6, 8.1, "u-conta-foto", 0, "50% 50%"), // "tira a foto da conta inteira… impostos" → pessoa fotografando a conta
       { ...B(38.6, 5.9, "u-doc-anim", 0, "50% 50%"), bg: "#f5f3ed", shrink: 0.78 }, // "então me manda uma foto… documento… mandar agora" → documento sendo validado
-      B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
+      B(48.4, 4.7, "u-atendente2"), // "em seguida… para finalizar" → atendente de fone
     ],
   },
   verde6dark: {
