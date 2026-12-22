@@ -53,7 +53,7 @@ type Cfg = {
   // legenda seguindo; `at` em s do vídeo original
   // skip: s a pular no começo do clipe; pos: enquadramento no corte vertical
   captionColor?: string;
-  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string; hold?: boolean }[];
+  broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string; hold?: boolean; bg?: string; shrink?: number }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
   arrow?: { from: number; to: number; top: number };
@@ -190,7 +190,7 @@ export const CFGS_DARK = {
       { ...B(8.9, 4.05, "u-equipe"), hold: true }, // "nossa equipe já está finalizando" → equipe de atendimento
       B(12.5, 5.9, "u-documento", 5, "40% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa com a conta e o celular
       B(21.6, 8.1, "u-conta-foto", 0, "50% 50%"), // "tira a foto da conta inteira… impostos" → pessoa fotografando a conta
-      B(40.0, 4.0, "u-documento", 0, "40% 50%"), // "foto de um documento seu" → pessoa fotografando o documento
+      { ...B(38.6, 5.9, "u-doc-anim", 0, "50% 50%"), bg: "#f5f3ed", shrink: 0.78 }, // "então me manda uma foto… documento… mandar agora" → documento sendo validado
       B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
     ],
   },
@@ -409,7 +409,7 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
     );
   }
   return (
-    <AbsoluteFill style={{ opacity: o, background: "#000" }}>
+    <AbsoluteFill style={{ opacity: o, background: b.bg ?? "#000" }}>
       <Sequence from={Math.round(b.at * FPS)} layout="none">
         <OffthreadVideo
           src={staticFile(b.src)}
@@ -420,7 +420,7 @@ const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
             height: "100%",
             objectFit: "cover",
             objectPosition: b.pos === "pan" ? `${interpolate(t, [b.at, b.at + b.dur], [10, 90])}% 50%` : b.pos,
-            transform: `scale(${z})`,
+            transform: `scale(${z * (b.shrink ?? 1)})`,
           }}
         />
       </Sequence>
