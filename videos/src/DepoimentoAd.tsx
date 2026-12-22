@@ -189,8 +189,7 @@ export const CFGS_DARK = {
       B(2.9, 5.2, "u-preaprovado", 0, "50% 50%"), // "se você está recebendo… pré-aprovado" → mulher no celular no sofá
       B(8.9, 3.6, "u-equipe"), // "nossa equipe já está finalizando" → equipe de atendimento
       B(12.6, 5.8, "u-foto", 0, "50% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa tirando foto com o celular
-      B(20.0, 3.6, "px13477", 3, "35% 50%"), // "tira a foto da conta inteira" → fatura inteira
-      B(24.8, 3.8, "conta:tarifas"), // "avaliar consumo, tarifas e impostos" → conta animada destacando as cobranças
+      B(21.6, 8.1, "u-conta-foto", 0, "50% 50%"), // "tira a foto da conta inteira… impostos" → pessoa fotografando a conta
       B(40.0, 4.0, "u-documento", 0, "40% 50%"), // "foto de um documento seu" → pessoa fotografando o documento
       B(49.6, 2.8, "px130650", 0, "87% 50%"), // "vai te chamar pelo WhatsApp" → mulher recebendo mensagem
     ],
