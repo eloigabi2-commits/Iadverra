@@ -186,7 +186,7 @@ export const CFGS_DARK = {
     ...CFGS.verde5,
     captionColor: "#2fae57",
     broll: [
-      B(2.9, 5.2, "u-preaprovado", 0, "50% 50%"), // "se você está recebendo… pré-aprovado" → mulher no celular no sofá
+      B(2.9, 5.2, "u-feliz"), // "se você está recebendo… pré-aprovado" → mulher feliz no celular
       { ...B(8.9, 4.05, "u-equipe"), hold: true }, // "nossa equipe já está finalizando" → equipe de atendimento
       B(12.5, 5.9, "u-documento", 5, "40% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa com a conta e o celular
       B(21.6, 8.1, "u-conta-foto", 0, "50% 50%"), // "tira a foto da conta inteira… impostos" → pessoa fotografando a conta
