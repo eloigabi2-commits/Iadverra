@@ -189,7 +189,8 @@ export const CFGS_DARK = {
       B(2.9, 5.2, "u-feliz"), // "se você está recebendo… pré-aprovado" → mulher feliz no celular
       { ...B(8.9, 4.05, "u-equipe"), hold: true }, // "nossa equipe já está finalizando" → equipe de atendimento
       B(12.5, 5.9, "u-documento", 5, "40% 50%"), // "preciso de uma foto… pelo WhatsApp mesmo" → pessoa com a conta e o celular
-      B(21.6, 8.1, "u-conta-foto", 0, "50% 50%"), // "tira a foto da conta inteira… impostos" → pessoa fotografando a conta
+      { ...B(21.6, 2.75, "u-conta-foto", 0, "50% 50%"), hold: true }, // "tira a foto da conta inteira" → pessoa fotografando a conta
+      B(23.9, 5.8, "u-avaliar", 0, "50% 50%"), // "para que a gente possa avaliar… impostos" → senhor analisando a conta
       { ...B(38.6, 5.9, "u-doc-anim", 0, "50% 50%"), bg: "#f5f3ed", shrink: 0.78 }, // "então me manda uma foto… documento… mandar agora" → documento sendo validado
       B(48.4, 4.7, "u-atendente2"), // "em seguida… para finalizar" → atendente de fone
     ],
