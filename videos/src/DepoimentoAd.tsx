@@ -57,6 +57,7 @@ type Cfg = {
   // legenda seguindo; `at` em s do vídeo original
   // skip: s a pular no começo do clipe; pos: enquadramento no corte vertical
   captionColor?: string;
+  flag?: { at: number; dur: number; src: string };
   broll?: { at: number; dur: number; src: string; skip?: number; pos?: string; text?: string; hold?: boolean; bg?: string; shrink?: number }[];
   face?: number[][];
   // seta em "clique no botão abaixo"
@@ -146,6 +147,7 @@ export const CFGS = {
     music: { src: "verde/musica-longa.wav", volume: 0.12 },
   },
   verde7: {
+    flag: { at: 6.9, dur: 2.2, src: "bandeiras/mg.png" },
     video: "verde/v7.mov",
     captions: CAPTIONS_V7,
     trim: { start: 0, end: 41.0 },
@@ -154,6 +156,7 @@ export const CFGS = {
     captionColor: "#2fae57",
   },
   verde8: {
+    flag: { at: 7.0, dur: 2.2, src: "bandeiras/sp.png" },
     video: "verde/v8.mov",
     captions: CAPTIONS_V8,
     trim: { start: 0, end: 35.0 },
@@ -162,6 +165,7 @@ export const CFGS = {
     captionColor: "#2fae57",
   },
   verde9: {
+    flag: { at: 1.4, dur: 2.2, src: "bandeiras/mg.png" },
     video: "verde/v9.mov",
     captions: CAPTIONS_V9,
     trim: { start: 0, end: 39.2 },
@@ -170,6 +174,7 @@ export const CFGS = {
     captionColor: "#2fae57",
   },
   verde10: {
+    flag: { at: 2.2, dur: 2.2, src: "bandeiras/sp.png" },
     video: "verde/v10.mov",
     captions: CAPTIONS_V10,
     trim: { start: 0, end: 39.2 },
@@ -405,6 +410,20 @@ const ContaCard: React.FC<{ kind: string; at: number }> = ({ kind, at }) => {
   );
 };
 
+// bandeira do estado quando ele fala o nome
+const Bandeira: React.FC<{ f: { at: number; dur: number; src: string } }> = ({ f }) => {
+  const t = useCurrentFrame() / FPS - f.at;
+  if (t < 0 || t > f.dur) return null;
+  const sc = interpolate(t, [0, 0.35], [0.4, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.8)) });
+  const o = interpolate(t, [0, 0.2, f.dur - 0.3, f.dur], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const wave = Math.sin(t * 5) * 3;
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <Img src={staticFile(f.src)} style={{ position: "absolute", left: 50, top: 70, width: 300, borderRadius: 10, border: "6px solid #fff", boxShadow: "0 16px 40px rgba(0,0,0,.45)", transformOrigin: "top left", transform: `scale(${sc}) rotate(${wave}deg)` }} />
+    </AbsoluteFill>
+  );
+};
+
 const BRoll: React.FC<{ b: NonNullable<Cfg["broll"]>[number] }> = ({ b }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -541,6 +560,7 @@ const Conteudo: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
       <BRoll key={b.at} b={b} />
     ))}
     <Img src={staticFile(cfg.logo.src)} style={{ position: "absolute", ...cfg.logo.style }} />
+    {cfg.flag && <Bandeira f={cfg.flag} />}
     {cfg.pops?.map((p) => (
       <PopIcon key={p.from} p={p} face={face} />
     ))}
