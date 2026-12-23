@@ -20,6 +20,8 @@ import CAPTIONS_V3 from "./verde3-captions.json";
 import CAPTIONS_V4 from "./verde4-captions.json";
 import CAPTIONS_V5 from "./verde5-captions.json";
 import CAPTIONS_V6 from "./verde6-captions.json";
+import CAPTIONS_V7 from "./verde7-captions.json";
+import CAPTIONS_V8 from "./verde8-captions.json";
 import CAPTIONS_DEZ from "./dezembro-captions.json";
 import FACE_DEZ from "./dezembro-face.json";
 
@@ -140,6 +142,22 @@ export const CFGS = {
     trim: { start: 0.35, end: 96.1 },
     logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
     music: { src: "verde/musica-longa.wav", volume: 0.12 },
+  },
+  verde7: {
+    video: "verde/v7.mov",
+    captions: CAPTIONS_V7,
+    trim: { start: 0, end: 41.0 },
+    logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
+    music: { src: "verde/musica-longa.wav", volume: 0.12 },
+    captionColor: "#2fae57",
+  },
+  verde8: {
+    video: "verde/v8.mov",
+    captions: CAPTIONS_V8,
+    trim: { start: 0, end: 35.0 },
+    logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
+    music: { src: "verde/musica-longa.wav", volume: 0.12 },
+    captionColor: "#2fae57",
   },
   // promoção de dezembro (Esclarece Soluções), com o banner de fim de ano
   dezembro: {

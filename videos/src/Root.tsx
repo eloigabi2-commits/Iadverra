@@ -48,6 +48,24 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
     />
     <Composition
+      id="Verde7Ad"
+      component={DepoimentoAd}
+      defaultProps={{ id: "verde7" as const }}
+      durationInFrames={durationOf(CFGS.verde7)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Verde8Ad"
+      component={DepoimentoAd}
+      defaultProps={{ id: "verde8" as const }}
+      durationInFrames={durationOf(CFGS.verde8)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="Verde6Ad"
       component={DepoimentoAd}
       defaultProps={{ id: "verde6" as const }}
