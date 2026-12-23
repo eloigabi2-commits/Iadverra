@@ -22,6 +22,8 @@ import CAPTIONS_V5 from "./verde5-captions.json";
 import CAPTIONS_V6 from "./verde6-captions.json";
 import CAPTIONS_V7 from "./verde7-captions.json";
 import CAPTIONS_V8 from "./verde8-captions.json";
+import CAPTIONS_V9 from "./verde9-captions.json";
+import CAPTIONS_V10 from "./verde10-captions.json";
 import CAPTIONS_DEZ from "./dezembro-captions.json";
 import FACE_DEZ from "./dezembro-face.json";
 
@@ -155,6 +157,22 @@ export const CFGS = {
     video: "verde/v8.mov",
     captions: CAPTIONS_V8,
     trim: { start: 0, end: 35.0 },
+    logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
+    music: { src: "verde/musica-longa.wav", volume: 0.12 },
+    captionColor: "#2fae57",
+  },
+  verde9: {
+    video: "verde/v9.mov",
+    captions: CAPTIONS_V9,
+    trim: { start: 0, end: 39.2 },
+    logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
+    music: { src: "verde/musica-longa.wav", volume: 0.12 },
+    captionColor: "#2fae57",
+  },
+  verde10: {
+    video: "verde/v10.mov",
+    captions: CAPTIONS_V10,
+    trim: { start: 0, end: 39.2 },
     logo: { src: "verde/logo-verde.png", style: VERDE_LOGO },
     music: { src: "verde/musica-longa.wav", volume: 0.12 },
     captionColor: "#2fae57",
